@@ -1,15 +1,12 @@
-# Meeting Notes 2014-11-06
-
-
-## Participants
+# Participants
 - Roman
 - [vsaw](https://github.com/vsaw)
 - [psycholold](https://github.com/psycholold)
 
 
-## Notes
+# Notes
 
-### Research question
+## Research question
 We aggreed that the goal of the project will be to answer the following two
 research questions:
 
@@ -22,7 +19,7 @@ research questions:
 Question 1 must be answered, question two should be answered if there is enough
 time at the end of the course.
 
-### Comments on the Project Idea Report
+## Comments on the Project Idea Report
 After personal discussion most of the remarks have been discarded the ones that
 remain and should be addressed are
 
@@ -31,7 +28,7 @@ remain and should be addressed are
   the F-Droid repository should be considered.
 
 
-## Next Steps
+# Next Steps
 The next meeting will be scheduled in 2-3 weeks from today.
 
 The deliverables until next the next meeting are
