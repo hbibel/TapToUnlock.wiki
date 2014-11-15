@@ -33,6 +33,17 @@ Rotation Vector          | 11   | 5000       | 5.9604645E-8 | 1.0        | 9.1  
 Significant Motion       | 17   | -1         | 1.0          | 1.0        | 0.5    | Qualcomm   | 1
 Game Rotation Vector     | 15   | 5000       | 5.9604645E-8 | 1.0        | 4.1    | Qualcomm   | 1
 
+## Moto G
+Sensor Name              | Type | Min. Delay | Resolution   | Max. Range | Power  | Vendor     | Version
+------------------------ | ---- | ---------- | ------------ | ---------- | ------ | ---------- | -------
+LIS3DH 3-axis Accelerometer | 1 | 0 | 0.009810001 | 39.24 | 0.25 | ST Micro | 1
+AK8963 3-axis Magnetic field sensor | 2 | 0 | 0.0625 | 2000.0 | 6.8 | Asahi Kasei | 1
+AK8963 Orientation sensor | 3 | 0 | 0.015625 | 360.0 | 7.05 | Asahi Kasei | 1
+CT406 Proximity sensor | 8 | 0 | 100.0 | 100.0 | 3.0 | TAOS | 1
+CT406 Light sensor | 5 | 20000 | 1.0 | 27000.0 | 0.175 | TAOS | 1
+Display Rotation sensor | 31 | 0 | 1.0 | 4.0 | 0.0 | Motorola | 1
+
+
 # Conclusion
 - Sensors are usually in the range of 5 millis
   - Although some devices are faster, Nexus 7 for example has 1 millis
