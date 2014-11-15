@@ -1,0 +1,105 @@
+# Devices
+
+## Nexus 7 (2012)
+Sensor Name                         | Type | Min. Delay | Resolution   | Max. Range | Power | Vendor     | Version
+----------------------------------- | ---- | ---------- | ------------ | ---------- | ----- | ---------- | -------
+MPL Gyroscope                       | 4    | 1000       | 0.0010652636 | 34.90656   | 5.5   | Invensense | 1
+MPL Raw Gyroscope                   | 16   | 1000       | 0.0010652636 | 34.90656   | 5.5   | Invensense | 1
+MPL Accelerometer                   | 1    | 1000       | 0.039226603  | 19.6133    | 5.5   | Invensense | 1
+MPL Magnetic Field                  | 2    | 10000      | 0.9          | 5461.0     | 0.15  | Invensense | 1
+MPL Raw Magnetic Field              | 14   | 10000      | 0.9          | 5461.0     | 0.15  | Invensense | 1
+MPL Orientation                     | 3    | 5000       | 1.0E-5       | 360.0      | 11.15 | Invensense | 1
+MPL Rotation Vector                 | 11   | 5000       | 1.0E-5       | 1.0        | 11.15 | Invensense | 1
+MPL Game Rotation Vector            | 15   | 5000       | 1.0E-5       | 1.0        | 11.0  | Invensense | 1
+MPL Linear Acceleration             | 10   | 5000       | 0.039226603  | 19.6133    | 11.15 | Invensense | 1
+MPL Gravity                         | 9    | 5000       | 1.0E-5       | 9.81       | 11.15 | Invensense | 1
+Lite-On al3010 Ambient Light Sensor | 5    | 0          | 1.0          | 72945.0    | 0.18  | Lite-On    | 1
+
+## Nexus 4
+Sensor Name              | Type | Min. Delay | Resolution   | Max. Range | Power  | Vendor     | Version
+------------------------ | ---- | ---------- | ------------ | ---------- | ------ | ---------- | -------
+LGE Accelerometer Sensor | 1    | 5000       | 0.0011901855 | 39.226593  | 0.5    | InvenSense | 1
+LGE Magnetometer Sensor  | 2    | 20000      | 0.14953613   | 4911.9995  | 5.0    | AKM        | 1
+Orientation              | 3    | 5000       | 0.1          | 360.0      | 9.1    | Qualcomm   | 1
+LGE Proximity Sensor     | 8    | 50000      | 0.10070801   | 5.000305   | 12.675 | Avago      | 2
+LGE Light Sensor         | 5    | 50000      | 0.009994507  | 10000.0    | 0.175  | Avago      | 2
+LGE Gyroscope Sensor     | 4    | 5000       | 0.0010681152 | 17.453293  | 3.6    | InvenSense | 1
+LGE Barometer Sensor     | 6    | 33333      | 0.009994507  | 1100.0     | 0.003  | BOSCH      | 1
+LGE Magnetometer Sensor  | 14   | 20000      | 0.14953613   | 4911.9995  | 5.0    | AKM        | 1
+LGE Gyroscope Sensor     | 16   | 5000       | 0.0010681152 | 17.453293  | 3.6    | InvenSense | 1
+Gravity                  | 9    | 5000       | 0.0011901855 | 39.226593  | 4.1    | Qualcomm   | 1
+Linear Acceleration      | 10   | 5000       | 0.0011901855 | 39.226593  | 4.1    | Qualcomm   | 1
+Rotation Vector          | 11   | 5000       | 5.9604645E-8 | 1.0        | 9.1    | Qualcomm   | 1
+Significant Motion       | 17   | -1         | 1.0          | 1.0        | 0.5    | Qualcomm   | 1
+Game Rotation Vector     | 15   | 5000       | 5.9604645E-8 | 1.0        | 4.1    | Qualcomm   | 1
+
+# Conclusion
+- Sensors are usually in the range of 5 millis
+  - Although some devices are faster, Nexus 7 for example has 1 millis
+  - Some sensors are signifcantly slower 20-50 millis
+
+# TODOs
+- [ ] Test if the resolution is fine enough for our case
+- [ ] Test if the delay is fine enough for our case
+
+# Code Snippet to read out sensor
+```Java
+private void printAvailableSensors() {
+    SensorManager m = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+    List<Sensor> sensors = m.getSensorList(Sensor.TYPE_ALL);
+
+    Log.d("SensorDebug", "Sensor Name              | Type | Min. Delay | Resolution   | Max. Range | Power  | Vendor     | Version");
+    Log.d("SensorDebug", "------------------------ | ---- | ---------- | ------------ | ---------- | ------ | ---------- | -------");
+
+    for(Sensor sensor: sensors) {
+        if(true) {
+            StringBuilder b;
+            b = new StringBuilder();
+
+            b.append(sensor.getName());
+            b.append(" | ");
+
+            b.append(sensor.getType());
+            b.append(" | ");
+
+            b.append(sensor.getMinDelay());
+            b.append(" | ");
+
+            b.append(sensor.getResolution());
+            b.append(" | ");
+
+            b.append(sensor.getMaximumRange());
+            b.append(" | ");
+
+            b.append(sensor.getPower());
+            b.append(" | ");
+
+            b.append(sensor.getVendor());
+            b.append(" | ");
+
+            b.append(sensor.getVersion());
+            //b.append(" | ");
+
+            //b.append(sensor.getFifoMaxEventCount());
+            //b.append(" | ");
+
+            //b.append(sensor.getFifoReservedEventCount());
+            //b.append(" | ");
+
+            //b.append(sensor.getReportingMode());
+            //b.append(" | ");
+
+            //b.append(sensor.getStringType());
+            //b.append(" | ");
+
+
+            //b.append(sensor.isWakeUpSensor());
+            //b.append(" | ");
+
+            Log.d("SensorDebug", b.toString());
+        } else {
+            Log.d("SensorDebug", sensor.toString());
+        }
+    }
+}
+```
