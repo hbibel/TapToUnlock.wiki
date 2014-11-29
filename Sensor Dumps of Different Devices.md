@@ -43,6 +43,20 @@ CT406 Proximity sensor | 8 | 0 | 100.0 | 100.0 | 3.0 | TAOS | 1
 CT406 Light sensor | 5 | 20000 | 1.0 | 27000.0 | 0.175 | TAOS | 1
 Display Rotation sensor | 31 | 0 | 1.0 | 4.0 | 0.0 | Motorola | 1
 
+## Samsung Note 2 (GT-N7105)
+Sensor Name              | Type | Min. Delay | Resolution   | Max. Range | Power  | Vendor     | Version
+------------------------ | ---- | ---------- | ------------ | ---------- | ------ | ---------- | -------
+LSM330DLC Acceleration Sensor | 1 | 10000 | 0.009576807 | 19.6133 | 0.25 | STMicroelectronics | 1
+LSM330DLC Gyroscope Sensor | 4 | 10000 | 3.0543262E-4 | 8.726646 | 6.1 | STMicroelectronics | 1
+AK8963C Magnetic field Sensor | 2 | 10000 | 0.06 | 2000.0 | 6.0 | Asahi Kasei Microdevices | 1
+Orientation Sensor | 3 | 10000 | 0.00390625 | 360.0 | 12.35 | AOSP | 1
+BMP182 Barometer Sensor | 6 | 66700 | 1.0 | 1000.0 | 1.0 | BOSCH | 1
+CM36651 Proximity Sensor | 8 | 0 | 5.0 | 5.0 | 0.75 | Capella Microsystems, Inc. | 1
+CM36651 Light Sensor | 5 | 0 | 1.0 | 3000.0 | 0.75 | Capella Microsystems, Inc. | 1
+Screen Orientation Sensor | 65558 | 0 | 0.0 | 255.0 | 0.0 | Samsung Electronics | 1
+Rotation Vector Sensor | 11 | 10000 | 5.9604645E-8 | 1.0 | 12.35 | AOSP | 3
+Gravity Sensor | 9 | 10000 | 0.009576807 | 19.6133 | 12.35 | AOSP | 3
+Linear Acceleration Sensor | 10 | 10000 | 0.009576807 | 19.6133 | 12.35 | AOSP | 3
 
 # Conclusion
 - Sensors are usually in the range of 5 millis
