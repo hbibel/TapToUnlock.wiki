@@ -1,4 +1,5 @@
 # Devices
+For unit reference see below
 
 ## Nexus 7 (2012)
 Sensor Name                         | Type | Min. Delay | Resolution   | Max. Range | Power | Vendor     | Version
@@ -57,6 +58,16 @@ Screen Orientation Sensor | 65558 | 0 | 0.0 | 255.0 | 0.0 | Samsung Electronics 
 Rotation Vector Sensor | 11 | 10000 | 5.9604645E-8 | 1.0 | 12.35 | AOSP | 3
 Gravity Sensor | 9 | 10000 | 0.009576807 | 19.6133 | 12.35 | AOSP | 3
 Linear Acceleration Sensor | 10 | 10000 | 0.009576807 | 19.6133 | 12.35 | AOSP | 3
+
+# Units
+The units of the values of the respective sensors are as follows:
+Gyroscope: Angular speed around the x-axis, y-axis and z-axis in rad/s ≈ 57.295°/s
+Accelerometer: acceleration in x, y and z direction in m/s^2
+Magnetic field: ambient magnetic field in µT in the x, y and z axis 
+Orientation: azimuth, pitch and roll in rad/s ≈ 57.295°/s
+(Game) Rotation Vector: a 5-vector containing the following: [x*sin(θ/2), y*sin(θ/2), z*sin(θ/2), cos(θ/2), estimated heading Accuracy (in radians) (-1 if unavailable)]; x, y, z describe the direction of the rotation and θ describes the rotation angle. 
+Linear Acceleration: acceleration along each device axis, not including gravity in m/s^2
+Significant Motion: Wakes up the device on a trigger event; does not return anything meaningful
 
 # Conclusion
 - Sensors are usually in the range of 5 millis
