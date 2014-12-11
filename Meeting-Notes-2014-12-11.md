@@ -1,4 +1,5 @@
 Time and location of the meeting: 11th of December, 2014 at Fraunhofer AISEC, Hochbrück
+
 Participants: Roman Kruszelnicki, Valentin Sawadski, Hannes Bibel
 
 # Suitability of Sensors and Devices
