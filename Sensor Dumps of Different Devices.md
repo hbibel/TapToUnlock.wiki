@@ -69,6 +69,8 @@ The units of the values of the respective sensors are as follows:
 - Linear Acceleration: acceleration along each device axis, not including gravity in m/s^2
 - Significant Motion: Wakes up the device on a trigger event; does not return anything meaningful
 
+There's a bunch more of sensors; if you want to know more about what their values represent let me know.
+
 # Conclusion
 - Sensors are usually in the range of 5 millis
   - Although some devices are faster, Nexus 7 for example has 1 millis
