@@ -1,4 +1,5 @@
 To evaluate the performance of the app we've tested it with several methods on a Nexus 4.
+
     Test case                      | runtime | samples | timestamp diff.
     ---------------------------------------------------------------------
     Writing to file, all sensors   | ca 1s   | 1180    | 1374572 ns
