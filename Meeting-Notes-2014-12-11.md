@@ -3,10 +3,10 @@ Time and location of the meeting: 11th of December, 2014 at Fraunhofer AISEC, Ho
 Participants: Roman Kruszelnicki, Valentin Sawadski, Hannes Bibel
 
 # Suitability of Sensors and Devices
-After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed that only the hardware sensors for acceleration and rotation speed are relevant. When using the gyroscope, integration over the values might be necessary to get the rotational acceleration.
+After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed (I suggested, that gravity will be factored out faster by the OS/driver, than Dalvik app)  that only the hardware sensors for acceleration and rotation speed are relevant. When using the gyroscope, differentiation over the values might be necessary to get the rotational acceleration.
 
 # Evaluation of the SensorReader app
-The SensorReader app is a tool to read out sensor data and prepare it for evaluation on a PC. When trying to gather data from all sensors as fast as possible, we encountered some issues which indicate a significant delay in reading the sensors. We have not found the reason for the issues we encountered yet. To diagnose the problem the following approaches were suggested to find the bottleneck: 
+The SensorReader app is a tool to read out sensor data and prepare it for evaluation on a PC. When trying to gather data from all sensors as fast as possible, we encountered a significant (please specify range - the reader doesn't know whether we're talking about minutes, or microseconds) delay in reading the sensors. We have not found the reason for the issues we encountered yet. To diagnose the problem the following approaches were suggested to find the bottleneck: 
 - determine if the delay is the same when transferring the data via network or saving it on the device drive
 - examine the CPU load
 - examine the amount of gathered data and check if it matches the expectations
