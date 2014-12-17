@@ -1,13 +1,14 @@
 To evaluate the performance of the app we've tested it with several methods on a Nexus 4.
 
-    Test case                      | runtime | samples | timestamp diff. | accelerometer samples
-    --------------------------------------------------------------------------------------------
-    Writing to file, all sensors   | ca 1s   | 1180    | 1374572 ns      | 201
-    Writing to file, all sensors   | ca 5s   | 4684    | 4942892 ns      | 802
-    Writing to file, all sensors   | ca 30s  | 29074   | 30618316 ns     | 4997
-    Writing to file, accelerometer | ca 1s   | 153     | 791596 ns       | 
-    Writing to file, accelerometer | ca 5s   | 1022    | 5161699 ns      | 
-    Writing to file, accelerometer | ca 30s  | 5906    | 29973284 ns     | 
+    Test case                      | runtime | samples | timestamp diff. | accelerometer | accelerometer
+                                                                         | samples       | samples per s
+    ----------------------------------------------------------------------------------------------------
+    Writing to file, all sensors   | ca 1s   | 1180    | 1374572 ns      | 201           | 146
+    Writing to file, all sensors   | ca 5s   | 4684    | 4942892 ns      | 802           | 162
+    Writing to file, all sensors   | ca 30s  | 29074   | 30618316 ns     | 4997          | 163
+    Writing to file, accelerometer | ca 1s   | 153     | 791596 ns       | 153           | 193
+    Writing to file, accelerometer | ca 5s   | 1022    | 5161699 ns      | 1022          | 197
+    Writing to file, accelerometer | ca 30s  | 5906    | 29973284 ns     | 5906          | 163
 
 Conclusion: 
 
