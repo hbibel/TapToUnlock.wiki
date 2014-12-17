@@ -8,7 +8,7 @@ To evaluate the performance of the app we've tested it with several methods on a
     Writing to file, all sensors   | ca 30s  | 29074   | 30618316 ns     | 4997          | 163
     Writing to file, accelerometer | ca 1s   | 153     | 791596 ns       | 153           | 193
     Writing to file, accelerometer | ca 5s   | 1022    | 5161699 ns      | 1022          | 197
-    Writing to file, accelerometer | ca 30s  | 5906    | 29973284 ns     | 5906          | 163
+    Writing to file, accelerometer | ca 30s  | 5906    | 29973284 ns     | 5906          | 197
 
 Conclusion: 
 
