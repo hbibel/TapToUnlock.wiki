@@ -14,4 +14,7 @@ Conclusion:
 
 1. The [Android reference](http://developer.android.com/reference/android/hardware/SensorEvent.html) clearly states that the timestamps are given in nanoseconds. It seems that this is not the case and the timestamps actually are given in microseconds. Our worry about a performance issue now seems obsolete, since it was based on the great difference between the actual and expected timestamp differences.
 
-2. For the accelerometer, we get 200 samples per second, which matches the vendor indications.
+2. For the accelerometer, if we only read the accelerometer, we get 200 samples per second, which matches the vendor indications. If we read all sensors, we get 17% less accelerometer samples. 
+
+3. Initializing sensor reading seems to take several milliseconds
+
