@@ -11,6 +11,8 @@ The SensorReader app is a tool to read out sensor data and prepare it for evalua
 - examine the CPU load
 - examine the amount of gathered data and check if it matches the expectations
 
+**NOTE**: We have found out that the problem actually was that we used the Windows 8.1 calculator, which cut off digits when we pasted the timestamps in it
+
 # Evaluation of the gathered data
 To evaluate the data on a PC, several python tools were suggested. Nothing was chosen as a final solution though. 
 
