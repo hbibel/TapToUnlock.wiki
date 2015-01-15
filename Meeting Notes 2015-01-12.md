@@ -4,8 +4,7 @@ Participants: Roman Kruszelnicki, Valentin Sawadski, Hannes Bibel
 
 ## Progress on pattern detection
 As intended in the [last meeting](Meeting Notes 2014 12 11), Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
-
-**TODO:** @vsaw: Maybe include a picture here
+![S.O.S. tapping while walking](https://raw.githubusercontent.com/wiki/psycholold/TapToUnlock/img/SOS%20while%20walking.png)
 
 While the live demo, unusual false negatives were recorded. To improve the false
 rejection rate of the tap-detection two tweaks should be applied
