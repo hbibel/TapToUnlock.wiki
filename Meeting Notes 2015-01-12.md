@@ -4,11 +4,15 @@ Participants: Roman Kruszelnicki, Valentin Sawadski, Hannes Bibel
 
 ## Progress on pattern detection
 As intended in the [last meeting](Meeting Notes 2014 12 11), Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
-@vsaw: Maybe include a picture here
 
-While the live demo, unusual false negatives were recorded @vsaw: You know best what went wrong here, so you should explain :wink:
+**TODO:** @vsaw: Maybe include a picture here
 
-Valentin also introduced the other participants to a paper called "Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors." (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012). For more information about this, look at the [[TapLogger]] wiki page.
+While the live demo, unusual false negatives were recorded. To improve the false
+rejection rate of the tap-detection two tweaks should be applied
+- Detection should be performed on the square sum of the vector elements
+- Time Scaling should be applied on the detected tap patterns as we believe it is hard for a human user to keep the speed of the taps
+
+Valentin also introduced the other participants to a paper called "[Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf)" (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012). Which have shown a statistical model how to get the position of a tap based ond acceleration and gyroscope readings. This approach seems to be suitable for TapToUnlock as well.
 
 The participants of the meeting concluded that our minimal goal of detecting tapping patterns has been achieved. The detection and matching has to be improved and fine-tuned. Also, it has not been proven yet that user identification can be achieved. Thus, the question was raised whether to use the tapping pattern itself as a secret to unlock the device (similar to the gesture or a password) or if the device is able to identify the user (similar to face unlock).
 
@@ -24,9 +28,11 @@ Hannes also tried to access and manipulate the running Keyguard on the Android d
 ## Deliverables
 We determined the following deliverables until the due date:
 * Project report
+ * Analyze cryptographic properties of the "tapping-key-space" to get the order of magnitude of the space so that it can be compared to other unlock mechanisms
 * Presentation
 * An APK with the following properties:
  * The app can record a tapping pattern
  * The app listens to tappings in the background and can detect matches to the recorded pattern
  * When a matching tapping pattern was found, the device screen turns on and the device can be unlocked without entering a gesture or password
  * When no match was detected and the screen is switched on, the default unlock method (e.g. gesture) is required
+* All relevant resources should be added to the GitHub Wiki
