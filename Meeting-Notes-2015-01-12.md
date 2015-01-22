@@ -1,4 +1,4 @@
-Time and location of the meeting: 11th of December, 2014 at Fraunhofer AISEC, Hochbrück
+Time and location of the meeting: 12th of January, 2015 at Fraunhofer AISEC, Hochbrück
 
 Participants: Roman Kruszelnicki, Valentin Sawadski, Hannes Bibel
 
