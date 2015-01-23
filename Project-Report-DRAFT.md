@@ -2,7 +2,7 @@ At least 8 pages (max. 25 pages)
 
 # Tap to Unlock 
 ## Abstract 
-The rough goal of this project is to provide an alternative method to unlock an Android device by user identification based on the device's sensor data. The final product is able to detect patterns of taps on the device by time intervals between taps as well as the respective tap positions (front, back, top, button, left, right). When the unlock pattern has been tapped, the device screen turns on and the user does not have to draw a pattern or enter a password to unlock the device. 
+The rough goal of this project is to provide an alternative method to unlock an Android device by user identification based on the device's sensor data. The final product is an app that is able to detect patterns of taps on the device by time intervals between taps as well as the respective tap positions (front, back, top, button, left, right). When the unlock pattern has been tapped, the device screen turns on and the user does not have to draw a pattern or enter a password to unlock the device. The service that is detecting the tap patterns is designed in such a way that other apps can use it, too.
 
 ## The Team 
 |                | Valentin Sawadski          | Hannes Bibel                         |
@@ -33,30 +33,39 @@ Planned timeframe: 2014/10/­27 -­ 2014/­11/­30
 
 Actual timeframe: 2014/11/16 - 2014/12/27
 
-In the beginning a feasibility analysis will be done by splitting the project into two
-elementary challenges which need to be solved for the project to be a success.
-Independently from each other the following work items will be done in parallel:
-● a stand­alone keystroke analysis app should be written to solve the problem of
-authenticating a user based on his typing behaviour
-● dummy lock­screen should be developed to familiarize the project team with the
-Android lock­screen security framework
-The expected outcome of Phase 1 are two independent apps that respectively solve the
-problems of behavioural user authentication and having a distributable lock­screen.
-Phase 2: Production Grade Implementation
-Timeframe: 201 4­1 2­01 ­ 201 5­01 ­1 1
-Based on the results of the first phase the independent apps need to be merged.
-During the first half of Phase 2 the final implementation will be done, followed by a
-testing the release candidates on a wide range of devices to ensure broad
-compatibility.
-The expected outcome of Phase 2 is a final release candidate.
-Phase 3: Project Documentation
-Timeframe: 201 5­01 ­1 2 ­ 201 5­01 ­28
-In this phase the necessary documentation work for submitting our project to the TUM
-Praktikum will be done. Except for critical hot­fixes no changes to the release candidate
-of Phase 2 will be made.
+For this phase, the project has been split into two elementary challenges which needed to be solved for the project to be a success. Independently from each other the following work items were done in parallel:
+* A stand­alone keystroke analysis program has been written to solve the problem of authenticating a user based on tap patterns. The program has been written in Python because the Python framework provides easy-to-use libraries for analysis and visualization. 
+* An app has been developed that is able to unlock an Android device. With this work we could familiarize the project team with the Android lock­screen security framework and explore unlocking methods on Android. 
+
+### Phase 2: Deliverable Implementation
+Planned timeframe: 2014/­12/­01 -­ 2015/­01/­11
+
+Actual timeframe: 2014/12/27 - 2015/01/24
+
+Based on the results of the first phase the independent programs were merged. The python code was ported to Android and linked to the unlock app. The outcome of Phase 2 was a final release candidate. 
+
+### Phase 3: Project Documentation
+Planned timeframe: 2015­/01/­12 -­ 2015/­01/­28
+
+Actual timeframe 2015/01/20 - 2015/­01/­28
+In this phase the necessary documentation work for submitting our project to the TUM Praktikum has been be done. Except for critical hot­fixes no changes were made to the release candidate. 
 
 ## Project Flow 
 Meetings, problems we encountered, ...
+
+Meetings:
+### 2014/11/06
+#### Research question
+We agreed that the goal of the project will be to answer the following two research questions:
+* Can Android devices detect tapping rhythms which have to match pre-recorded rhythm in speed, force and position of the tapps on the device?
+* Are the sensors sensitive enough to detect fine differences in the tapping e.g. if a different person is doing the tapping and not the one that recorded it in the first place?
+
+Question 1 must be answered, question two should be answered if there is enough time at the end of the course.
+
+#### Comments on the Project Idea Report
+After personal discussion most of the remarks have been discarded. The ones that remain and should be addressed are
+* The acceptance and error rate should be unambigously clarified.
+* Besides the submission to the Google Play Store a alternative submission to the F-Droid repository should be considered.
 
 ## Project Description 
 Detailed description of the project (e.g. by using diagrams) 
