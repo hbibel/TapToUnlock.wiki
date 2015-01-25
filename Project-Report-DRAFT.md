@@ -50,22 +50,78 @@ Planned timeframe: 2015­/01/­12 -­ 2015/­01/­28
 Actual timeframe 2015/01/20 - 2015/­01/­28
 In this phase the necessary documentation work for submitting our project to the TUM Praktikum has been be done. Except for critical hot­fixes no changes were made to the release candidate. 
 
+### Tools
+* Version control: We used git as our version control system. All code has been uploaded to [GitHub](https://github.com/psycholold/TapToUnlock). This is also where most of the formal project-relevant communication took place. 
+* Development environment: Android Studio, the new default Android IDE by Google has been used over the entire course of the project. 
+
 ## Project Flow 
 Meetings, problems we encountered, ...
 
-Meetings:
-### 2014/11/06
-#### Research question
+### Meetings:
+#### 2014/11/06
+##### Research question
 We agreed that the goal of the project will be to answer the following two research questions:
 * Can Android devices detect tapping rhythms which have to match pre-recorded rhythm in speed, force and position of the tapps on the device?
 * Are the sensors sensitive enough to detect fine differences in the tapping e.g. if a different person is doing the tapping and not the one that recorded it in the first place?
 
 Question 1 must be answered, question two should be answered if there is enough time at the end of the course.
 
-#### Comments on the Project Idea Report
+##### Comments on the Project Idea Report
 After personal discussion most of the remarks have been discarded. The ones that remain and should be addressed are
 * The acceptance and error rate should be unambigously clarified.
 * Besides the submission to the Google Play Store a alternative submission to the F-Droid repository should be considered.
+
+#### 2014 12 11
+##### Suitability of Sensors and Devices
+After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed (Mr. Kruszelnicki suggested, that gravity will be factored out faster by the OS/driver, than Dalvik app) that only the hardware sensors for acceleration and rotation speed are relevant. When using the gyroscope, differentiation over the values might be necessary to get the rotational acceleration.
+
+##### Evaluation of the SensorReader app
+The SensorReader app is a tool to read out sensor data and prepare it for evaluation on a PC. The data transport happens either via TCP or by copying the data file from the device to PC via USB. For a more detailed description of the SensorReader app see below.
+
+##### Evaluation of the gathered data
+To evaluate the data on a PC, several python tools were suggested. Nothing was chosen as a final solution in this meeting.
+
+#### 2015 01 12
+##### Progress on pattern detection
+As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool. 
+
+While the live demo, unusual false negatives were recorded. To improve the false rejection rate of the tap-detection two tweaks should be applied: 
+* Detection should be performed on the square sum of the vector elements
+* Time scaling should be applied on the detected tap patterns as we believe it is hard for a human user to keep the speed of the taps
+
+Valentin also introduced the other participants to a paper called "Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors." (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
+
+The participants of the meeting concluded that our minimal goal of detecting tapping patterns has been achieved. The detection and matching has to be improved and fine-tuned. Also, it has not been proven yet that user identification can be achieved. Thus, the question was raised whether to use the tapping pattern itself as a secret to unlock the device (similar to the gesture or a password) or if the device is able to identify the user (similar to face unlock).
+
+##### Unlocking the phone
+The second challenge was to unlock the phone from within an app. Hannes showed that the Android API only provides a function to show one single activity without unlocking the device. Unlocking the device from within an app is not intended.
+
+A workaround to make the unlock from within an app possible is to move or rename the /data/system/gesture.key resp. password.key. When the Keyguard does not find these files, it accepts any gesture or password to unlock the device. Our app uses bash commands to rename these files, and gives them back their original name later (when the screen is turned off again). This is neither nice nor really a way to unlock the device, it just a workaround for our cause. Also, the device has to be rooted for the app to work.
+
+A better way to achieve our goal is to add the unlock method to a custom ROM, but since we have no experience in that we decided not to do that, since it might be impossible to do until the project deadline.
+
+Hannes also tried to access and manipulate the running Keyguard on the Android device, but he did not find a way to breach through the security system of Android, which prohibits that.
+
+##### Deliverables
+
+We determined the following deliverables until the due date:
+* Project report
+* Analyze cryptographic properties of the "tapping-key-space" to get the order of magnitude of the space so that it can be compared to other unlock mechanisms
+* Presentation
+* An APK with the following properties:
+ * The app can record a tapping pattern
+ * The app listens to tappings in the background and can detect matches to the recorded pattern
+ * When a matching tapping pattern was found, the device screen turns on and the device can be unlocked without entering a gesture or password
+ * When no match was detected and the screen is switched on, the default unlock method (e.g. gesture) is required
+
+All relevant resources should be added to the GitHub Wiki
+
+### Problems we encountered
+##### Lack of time or experience
+Since none of the persons involved in the development of the app had any previous experience in Android development feasibility and the effort that was to be expected were completely unclear in the beginning of the project phase. 
+
+##### Expectations vs. feasibility
+During phases 0 and 1 
 
 ## Project Description 
 Detailed description of the project (e.g. by using diagrams) 
