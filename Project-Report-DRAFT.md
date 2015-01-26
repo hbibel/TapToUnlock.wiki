@@ -118,10 +118,12 @@ All relevant resources should be added to the GitHub Wiki
 
 ### Problems we encountered
 ##### Lack of time or experience
-Since none of the persons involved in the development of the app had any previous experience in Android development feasibility and the effort that was to be expected were completely unclear in the beginning of the project phase. 
+Since none of the persons involved in the development of the app had any previous experience in Android development feasibility and the effort that was to be expected were completely unclear in the beginning of the project phase. A lot of effort was spent on finding out what actually is possible on an Android device. 
 
 ##### Expectations vs. feasibility
-During phases 0 and 1 
+Before phase 0 we proposed to identify a user by keystroke analysis or something similar. Some papers (references to which can be found in the idea report) implied that this indeed is possible. After phase 0 we decided to implement an authentification method instead of an identification method. Identification might be possible, but we saw no possibility for our team to develop such a complicated product within the given time constraints. 
+
+We also intended to find a way for our app to unlock an Android device. After doing some research on that matter we found that the Android API does not provide a way to unlock a device as this is not intended. The only way to bypass the Keyguard (the "unlock screen") is to breach through the security system of Android. As the reader can imagine, this is not trivial. What we found though was a dirty workaround (see section "Detailed Project Description"). 
 
 ## Project Description 
 Detailed description of the project (e.g. by using diagrams) 
