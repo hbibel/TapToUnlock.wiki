@@ -128,8 +128,23 @@ We also intended to find a way for our app to unlock an Android device. After do
 ## Project Description 
 Detailed description of the project (e.g. by using diagrams) 
 
-## Planned vs. implemented functions 
+## Requirements vs. implemented functionality 
 Table where we compare functions in our idea report to the ones implemented
+
+| RID | Planned | Implemented function |
+|----:|---------|----------------------|
+| 1 | Identify users based on learned individual patterns of induced forces | Authenticate users by detecting recorded patterns. No learning. No individual identification. If any person knows the tap pattern, he can unlock the device. |
+| 2 | Alternative password unlock | The user can always unlock his device as he is used to, by pressing the power button of his device and then draw his saved unlock pattern, password or use face unlock. |
+| 3 | The app should work with an unrooted phone | A pattern can be recorded and recognized on an unrooted device. Unfortunately we have not found a way to unlock an unrooted app with a user-level app. | 
+| 4 | Learn the owner’s keystroke patterns over time | No learning. | 
+| 5 | The App must only access the sensors while the lock screen is
+visible to reduce battery consumption. | TODO |
+| 6 | Support API level >= 19 | The app runs on API level 19 and higher. |
+| 7 | The App should run on API level 8 | The API regarding unlock mechanisms changed a lot over the time. Supporting a wide range of API levels would be a lot of work. Roman also did not see a need for supporting old devices. Furthermore, the sensors of old devices are less performant, so the pattern recognition algorithm might be unreliable. |
+| 8 | The false acceptance rate must be below 10% | This only makes sense when talking about individual user identification by using keystroke analysis. With our implemented functionality, you either tap the right pattern or not. There is no false acceptance rate. |
+| 9 | The false rejection rate must be below 10% | See 8. |
+
+The final product is much closer to the original idea proposed by Roman than the product proposed in the idea report. 
 
 ## Tests 
 Test plan + results 
