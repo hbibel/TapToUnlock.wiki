@@ -40,7 +40,7 @@ For this phase, the project has been split into two elementary challenges which 
 ### Phase 2: Deliverable Implementation
 Planned timeframe: 2014/­12/­01 -­ 2015/­01/­11
 
-Actual timeframe: 2014/12/27 - 2015/01/24
+Actual timeframe: 2014/12/27 - 2015/01/28
 
 Based on the results of the first phase the independent programs were merged. The python code was ported to Android and linked to the unlock app. The outcome of Phase 2 was a final release candidate. 
 
@@ -127,6 +127,8 @@ Detailed description of the project (e.g. by using diagrams)
 ### Pattern detection
 Detailed description of the functionality...
 
+Don't forget to mention that the service can be used by other processes
+
 ### Unlocking
 The system app that holds the lockscreen is the Keyguard app. Until dismissed, it lays on top of all other apps. It can hold widgets like a clock widget or a camera widget. To access other apps, the user has to unlock the Keyguard. This is done either by entering a pattern, password or a PIN, or by using face unlock. The user can choose in the device settings which method is used to dismiss the Keyguard.
 
@@ -134,7 +136,7 @@ Until API level 13, it was possible to dismiss the Keyguard programatically by u
 
 As there is no programatical way to dismiss the Keyguard, we used a workaround, which is not pretty, but works for demonstration purposes. If pattern unlock is set as the default unlock method and the Keyguard does not find the file `/data/system/gesture.key` on the file system, it accepts any pattern the user draws. Furthermore, if the device is locked again and the screen is turned on later, if the file still is missing, the Keyguard does not even appear anymore. We don't know if this is a bug or a feature. If the file reappears in the specified location, the Keyguard works as usual. So, to "unlock" the device receiving the pattern, we simply rename the `gesture.key` file. Of course, the device should be locked again the next time we turn off the screen, so when receiving the system-wide `SCREEN_OFF` broadcast event, we give the `gesture.key` file back its original name. This procedure requires root privileges, so when starting the `MainActivity`, the app checks whether the device is rooted or not and informs the user by showing a `Toast`. 
 
-CustomROM is necessary
+We are not really happy with that solution, since it is a dirty workaround. It is error-prone, since it does not fit into the Android programming model. Other processes can interfer with it, so it also is insecure. The desired way to implement our functionality is to create a Custom ROM or include the unlock method into a Custom ROM. This would exceed the workload for this practical course though. 
 
 ## Requirements vs. implemented functionality 
 Table where we compare functions in our idea report to the ones implemented
@@ -159,6 +161,10 @@ Test plan + results
 ## Conclusion 
 
 ## Tutorial for end-users 
-How to use the app 
+1. Start the app. You will notice a text appearing on the bottom of the screen that tells you whether your device is rooted or not. If your device is not rooted, Tap to Unlock will not work. 
+2. Press "Start Service" to start the background service process that does the unlocking. 
+3. Press "Record Pattern" and follow the instructions to record an unlock pattern. 
+4. Tap to Unlock is ready now. Tap your unlock pattern when your device screen is turned off to turn it on. If you are prompted to enter your unlock pattern, just enter anything (for example, swipe from left to right). 
+5. If you turn on your device screen without tapping your unlock tap pattern, you still have to draw your unlock pattern. 
 
 ## References 
