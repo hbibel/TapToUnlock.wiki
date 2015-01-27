@@ -85,10 +85,6 @@ To evaluate the data on a PC, several python tools were suggested. Nothing was c
 ##### Progress on pattern detection
 As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool. 
 
-While the live demo, unusual false negatives were recorded. To improve the false rejection rate of the tap-detection two tweaks should be applied: 
-* Detection should be performed on the square sum of the vector elements
-* Time scaling should be applied on the detected tap patterns as we believe it is hard for a human user to keep the speed of the taps
-
 Valentin also introduced the other participants to a paper called "Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors." (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
 
 The participants of the meeting concluded that our minimal goal of detecting tapping patterns has been achieved. The detection and matching has to be improved and fine-tuned. Also, it has not been proven yet that user identification can be achieved. Thus, the question was raised whether to use the tapping pattern itself as a secret to unlock the device (similar to the gesture or a password) or if the device is able to identify the user (similar to face unlock).
@@ -132,7 +128,13 @@ Detailed description of the project (e.g. by using diagrams)
 Detailed description of the functionality...
 
 ### Unlocking
-TODO
+The system app that holds the lockscreen is the Keyguard app. Until dismissed, it lays on top of all other apps. It can hold widgets like a clock widget or a camera widget. To access other apps, the user has to unlock the Keyguard. This is done either by entering a pattern, password or a PIN, or by using face unlock. The user can choose in the device settings which method is used to dismiss the Keyguard.
+
+Until API level 13, it was possible to dismiss the Keyguard programatically by using the `KeyguardManager.KeyguardLock.disableKeyguard()` function. With newer versions of Android this is not possible any more. It now only is possible to show a single Activity without bypassing the Keyguard. This is done by adding the `FLAG_DISMISS_KEYGUARD` flag to the window. This of course is not what we want. We want to dismiss the Keyguard. 
+
+As there is no programatical way to dismiss the Keyguard, we used a workaround, which is not pretty, but works for demonstration purposes. If pattern unlock is set as the default unlock method and the Keyguard does not find the file `/data/system/gesture.key` on the file system, it accepts any pattern the user draws. Furthermore, if the device is locked again and the screen is turned on later, if the file still is missing, the Keyguard does not even appear anymore. We don't know if this is a bug or a feature. If the file reappears in the specified location, the Keyguard works as usual. So, to "unlock" the device receiving the pattern, we simply rename the `gesture.key` file. Of course, the device should be locked again the next time we turn off the screen, so when receiving the system-wide `SCREEN_OFF` broadcast event, we give the `gesture.key` file back its original name. This procedure requires root privileges, so when starting the `MainActivity`, the app checks whether the device is rooted or not and informs the user by showing a `Toast`. 
+
+CustomROM is necessary
 
 ## Requirements vs. implemented functionality 
 Table where we compare functions in our idea report to the ones implemented
@@ -143,7 +145,7 @@ Table where we compare functions in our idea report to the ones implemented
 | 2 | Alternative password unlock | The user can always unlock his device as he is used to, by pressing the power button of his device and then draw his saved unlock pattern, password or use face unlock. |
 | 3 | The app should work with an unrooted phone | A pattern can be recorded and recognized on an unrooted device. Unfortunately we have not found a way to unlock an unrooted app with a user-level app. | 
 | 4 | Learn the owner’s keystroke patterns over time | No learning. | 
-| 5 | The App must only access the sensors while the lock screen is visible to reduce battery consumption. | TODO |
+| 5 | The App must only access the sensors while the lock screen is visible to reduce battery consumption. | We discarded this requirement for now as it seems that there is no immediate need for it. |
 | 6 | Support API level >= 19 | The app runs on API level 19 and higher. |
 | 7 | The App should run on API level 8 | The API regarding unlock mechanisms changed a lot over the time. Supporting a wide range of API levels would be a lot of work. Roman also did not see a need for supporting old devices. Furthermore, the sensors of old devices are less performant, so the pattern recognition algorithm might be unreliable. |
 | 8 | The false acceptance rate must be below 10% | This only makes sense when talking about individual user identification by using keystroke analysis. With our implemented functionality, you either tap the right pattern or not. There is no false acceptance rate. |
