@@ -128,6 +128,12 @@ We also intended to find a way for our app to unlock an Android device. After do
 ## Project Description 
 Detailed description of the project (e.g. by using diagrams) 
 
+### Pattern detection
+Detailed description of the functionality...
+
+### Unlocking
+TODO
+
 ## Requirements vs. implemented functionality 
 Table where we compare functions in our idea report to the ones implemented
 
