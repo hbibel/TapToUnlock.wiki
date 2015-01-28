@@ -5,12 +5,12 @@
 The goal of this project is to provide an alternative method to unlock an Android device by user identification based on the device's sensor data. The final product is an App that is able to detect patterns of taps on the device by time intervals between taps as well as the respective tap positions (front, back, top, button, left, right). When the unlock pattern has been tapped, the device screen turns on and the user does not have to draw a pattern or enter a password to unlock the device. The service that is detecting the tap patterns is designed in such a way that other apps can use it, too.
 
 ## The Team
-|                | Valentin Sawadski          | Hannes Bibel                         |
-|----------------|:--------------------------:|:------------------------------------:|
-|                | ![Valentin Sawadski](https://avatars1.githubusercontent.com/u/829308?v=3&s=160)                      | photo                                |
-| Field of study | Computer science (Master)  | Computer science (Bachelor)          |
-| Academic focus | Networking and IT security | Robotics and artificial intelligence |
-| E-Mail         | valentin.sawadski@tum.de   | hannes.bibel@gmail.com               |
+|                | Valentin Sawadski          | Hannes Bibel                         | Roman Kruszelnicki |
+|----------------|:--------------------------:|:------------------------------------:|:-------------------:
+| Occupation     | Computer science (Master)  | Computer science (Bachelor)          | Researcher at Fraunhofer AISEC |
+| Project role   | Developer                  | Developer                            | Supervisor |
+| Academic focus | Networking and IT security | Robotics and artificial intelligence | |
+| E-Mail         | valentin.sawadski@tum.de   | hannes.bibel@gmail.com               | | 
 
 ## Project Plan
 <!-- How we initially planned the project, what tools we used ... -->
@@ -78,8 +78,6 @@ After personal discussion most of the remarks have been discarded. The ones that
 #### 2014-12-11
 ##### Suitability of Sensors and Devices
 After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed (Mr. Kruszelnicki suggested, that gravity will be factored out faster by the OS/driver, than Dalvik App) that only the hardware sensors for acceleration and rotation speed are relevant.
-<!-- TODO: Add Screenshots or something
-           Otherwise the point of the meeting is not clear to me -->
 
 ##### Evaluation of the SensorReader App
 The [https://github.com/psycholold/SensorReader](SensorReader) App is a tool to read out sensor data and prepare it for evaluation on a PC. The data transport happens either via TCP or by copying the data file from the device to PC via USB. 
