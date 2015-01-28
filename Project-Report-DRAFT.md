@@ -163,7 +163,23 @@ Table where we compare functions in our idea report to the ones implemented
 The final product is much closer to the original idea proposed by Roman than the product proposed in the idea report.
 
 ## Tests
-Test plan + results
+Testing has been done in two ways: Automated unit testing and manual user testing
+
+### Automated Unit Testing
+As recommended by the [Android Testing Fundamentals](https://developer.android.com/tools/testing/testing_android.html) page 5 Test cases containing in total 44 tests where written. The components of the App were tested for the following tests
+
+- [`MainActivityTest`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/androidTest/java/com/abominableshrine/taptounlock/MainActivityTest.java): Tests if starting and stopping of service on button press is done correctly
+- [`TapDetectorTest`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/androidTest/java/com/abominableshrine/taptounlock/TapDetectorTest.java): Tests if taps are being correctly recognized by the device. It will feed [pre-recorded Sensor events](https://github.com/psycholold/TapToUnlock/tree/develop/app/src/debug/res/raw) to the device and check against expected tap timings.
+- [`TapPatternDetectorClientTest`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/androidTest/java/com/abominableshrine/taptounlock/TapPatternDetectorClientTest.java): Tests if the [`TapPatternDetectorClient`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorClient.java) correctly communicates with the [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) through a [Messenger](https://developer.android.com/guide/components/bound-services.html#Messenger).
+- [`TapPatternDetectorServiceTest`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/androidTest/java/com/abominableshrine/taptounlock/TapPatternDetectorServiceTest.java): Tests a [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) to see if it manages subscriptions by sending it fake taps and checking its behaviour.
+- [`TapPatternTest`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/androidTest/java/com/abominableshrine/taptounlock/TapPatternTest.java): Tests a [`TapPattern`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPattern.java) to se if it can be sent to service without losing information and if the match to check for similar patterns works.
+
+### Manual User Testing
+In addition to the automated Unit tests, manual user testing has been applied to test the unlocking and locking of the device as this requires root rights and we only had one physical device with root rights available.
+
+Also this helped us to identify tapping patterns where the detection did not
+work reliably wich we recorded and then added to the list of
+[pre-recorded Sensor events](https://github.com/psycholold/TapToUnlock/tree/develop/app/src/debug/res/raw).
 
 ## Conclusion and possible future work
 We have shown that working Tap to Unlock proof of concept and the technological feasibility for implementing such a method on commodity devices. For various reasons though it is not possible to be distributed in form of an App. We recommend incorporating Tap to Unlock into the Android operating System as a Custom ROM.
@@ -178,3 +194,4 @@ Because we did not find a way to unlock a device without modifying the ROM, we d
 5. If you turn on your device screen without tapping your unlock tap pattern, you still have to draw your unlock pattern.
 
 ## References
+- [Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf) (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012)
