@@ -13,7 +13,7 @@ The goal of this project is to provide an alternative method to unlock an Androi
 | E-Mail         | valentin.sawadski@tum.de   | hannes.bibel@gmail.com               |
 
 ## Project Plan
-How we initially planned the project, what tools we used ...
+<!-- How we initially planned the project, what tools we used ... -->
 
 ### Phase 0: Preparation and basic research
 Planned timeframe: -
@@ -39,7 +39,7 @@ For this phase, the project has been split into two elementary challenges which 
 ### Phase 2: Deliverable Implementation
 Planned timeframe: 2014-12-­01 -­ 2015-­01-11
 
-Actual timeframe: 2014-12-27 - 2015-01-28
+Actual timeframe: 2014-12-27 - 2015-01-27
 
 Based on the results of the first phase the independent programs were merged. The python code was ported to Android and linked to the unlock App. The outcome of Phase 2 was a final release candidate.
 
@@ -47,7 +47,8 @@ Based on the results of the first phase the independent programs were merged. Th
 Planned timeframe: 2015­-01-­12 -­ 2015-­01-­28
 
 Actual timeframe 2015-01-20 - 2015-­01-28
-In this phase the necessary documentation work for submitting our project to the TUM Praktikum has been be done. Except for critical hot­fixes no changes were made to the release candidate.
+
+In this phase the necessary documentation work for submitting our project to the TUM Praktikum had been be done. Except for critical hot­fixes no changes were made to the release candidate.
 
 ### Tools
 * Version control: We used git as our version control system. All code has been uploaded to [GitHub](https://github.com/psycholold/TapToUnlock). This is also where most of the formal project-relevant communication took place.
@@ -56,7 +57,7 @@ In this phase the necessary documentation work for submitting our project to the
 
 
 ## Project Flow
-Meetings, problems we encountered, ...
+<!-- Meetings, problems we encountered, ... -->
 
 ### Meetings:
 #### 2014-11-06
@@ -66,7 +67,7 @@ We agreed that the goal of the project will be to answer the following two resea
 * Can Android devices detect tapping rhythms which have to match pre-recorded rhythm in speed, force and position of the tapps on the device?
 * Are the sensors sensitive enough to detect fine differences in the tapping e.g. if a different person is doing the tapping and not the one that recorded it in the first place?
 
-Question 1 must be answered, question two should be answered if there is enough time at the end of the course.
+The former question must be answered, the latter should be answered if there is enough time at the end of the course.
 
 ##### Comments on the Project Idea Report
 After personal discussion most of the remarks have been discarded. The ones that remain and should be addressed are
@@ -81,7 +82,7 @@ After estimating the requirements and evaluating the resolution and frequency of
            Otherwise the point of the meeting is not clear to me -->
 
 ##### Evaluation of the SensorReader App
-The SensorReader App is a tool to read out sensor data and prepare it for evaluation on a PC. The data transport happens either via TCP or by copying the data file from the device to PC via USB. For a more detailed description of the SensorReader App see below.
+The [https://github.com/psycholold/SensorReader](SensorReader) App is a tool to read out sensor data and prepare it for evaluation on a PC. The data transport happens either via TCP or by copying the data file from the device to PC via USB. 
 
 ##### Evaluation of the gathered data
 To evaluate the data on a PC, several python tools were suggested. Nothing was chosen as a final solution in this meeting.
@@ -89,6 +90,7 @@ To evaluate the data on a PC, several python tools were suggested. Nothing was c
 #### 2015-01-12
 ##### Progress on pattern detection
 As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
+<!-- TODO: Describe what the plots show -->
 ![S.O.S. tapping while walking](https://raw.githubusercontent.com/wiki/psycholold/TapToUnlock/img/SOS%20while%20walking.png)
 
 Valentin also introduced the other participants to a paper called "[Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf)" (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
@@ -126,7 +128,6 @@ Before phase 0 we proposed to identify a user by keystroke analysis or something
 We also intended to find a way for our App to unlock an Android device. After doing some research on that matter we found that the Android API does not provide a way to unlock a device as this is not intended. The only way to bypass the Keyguard (the "unlock screen") is to breach through the security system of Android. As the reader can imagine, this is not trivial. What we found though was a dirty workaround (see section "Detailed Project Description").
 
 ## Project Description
-Detailed description of the project (e.g. by using diagrams) <!-- TODO: -->
 
 ### Tap and Pattern detection
 The Algorithm that detects taps monitors the [`LINEAR_ACCELERATION`](https://developer.android.com/reference/android/hardware/Sensor.html#TYPE_LINEAR_ACCELERATION) sensor for sudden changes in force. Therefore it checks if there is a peak in the square sum of the forces applied to the device: `x*x + y*y + z*z > f`. Checking the Square sum allows to detect forces applied to any side of the device. It is implemented in the [`TapDetector`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapDetector.java) class.
@@ -287,10 +288,9 @@ This is significantly larger than the 10000 combinations of a 0-9 PIN code of
 length 4.
 
 ## Requirements vs. implemented functionality
-Table where we compare functions in our idea report to the ones implemented
 
 | RID | Planned | Implemented function |
-|----:|---------|----------------------|
+|-----|---------|----------------------|
 | 1 | Identify users based on learned individual patterns of induced forces | Authenticate users by detecting recorded patterns. No learning. No individual identification. If any person knows the tap pattern, he can unlock the device. |
 | 2 | Alternative password unlock | The user can always unlock his device as he is used to, by pressing the power button of his device and then draw his saved unlock pattern, password or use face unlock. |
 | 3 | The App should work with an unrooted phone | A pattern can be recorded and recognized on an unrooted device. Unfortunately we have not found a way to unlock an unrooted App with a user-level App. |
