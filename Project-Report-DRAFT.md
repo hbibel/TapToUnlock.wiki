@@ -89,8 +89,8 @@ To evaluate the data on a PC, several python tools were suggested. Nothing was c
 
 #### 2015-01-12
 ##### Progress on pattern detection
-As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
-<!-- TODO: Describe what the plots show -->
+As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool as can be seen on the plot below.
+
 ![S.O.S. tapping while walking](https://raw.githubusercontent.com/wiki/psycholold/TapToUnlock/img/SOS%20while%20walking.png)
 
 Valentin also introduced the other participants to a paper called "[Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf)" (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
