@@ -7,13 +7,10 @@ The goal of this project is to provide an alternative method to unlock an Androi
 ## The Team
 |                | Valentin Sawadski          | Hannes Bibel                         |
 |----------------|:--------------------------:|:------------------------------------:|
-|                | photo                      | photo                                |
+|                | ![Valentin Sawadski](https://avatars1.githubusercontent.com/u/829308?v=3&s=160)                      | photo                                |
 | Field of study | Computer science (Master)  | Computer science (Bachelor)          |
 | Academic focus | Networking and IT security | Robotics and artificial intelligence |
 | E-Mail         | valentin.sawadski@tum.de   | hannes.bibel@gmail.com               |
-// TODO: I think we should include Roman here <!-- TODO -->
-// TODO: Should we add project roles? <!-- TODO -->
-// TODO: Think about more information to add, maybe interests beside computer science or whatever <!-- TODO -->
 
 ## Project Plan
 How we initially planned the project, what tools we used ...
