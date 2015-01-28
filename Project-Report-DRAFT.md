@@ -92,6 +92,7 @@ To evaluate the data on a PC, several python tools were suggested. Nothing was c
 #### 2015-01-12
 ##### Progress on pattern detection
 As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
+![S.O.S. tapping while walking](https://raw.githubusercontent.com/wiki/psycholold/TapToUnlock/img/SOS%20while%20walking.png)
 
 Valentin also introduced the other participants to a paper called "[Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf)" (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
 
@@ -107,7 +108,6 @@ A better way to achieve our goal is to add the unlock method to a custom ROM, bu
 Hannes also tried to access and manipulate the running Keyguard on the Android device, but he did not find a way to breach through the security system of Android, which prohibits that.
 
 ##### Deliverables
-
 We determined the following deliverables until the due date:
 
 * Project report
@@ -131,10 +131,49 @@ We also intended to find a way for our App to unlock an Android device. After do
 ## Project Description
 Detailed description of the project (e.g. by using diagrams) <!-- TODO: -->
 
-### Pattern detection
-Detailed description of the functionality... <!-- TODO: -->
+### Tap and Pattern detection
+The Algorithm that detects taps monitors the [`LINEAR_ACCELERATION`](https://developer.android.com/reference/android/hardware/Sensor.html#TYPE_LINEAR_ACCELERATION) sensor for sudden changes in force. Therefore it checks if there is a peak in the square sum of the forces applied to the device: `x*x + y*y + z*z > f`. Checking the Square sum allows to detect forces applied to any side of the device. It is implemented in the [`TapDetector`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapDetector.java) class.
 
-Don't forget to mention that the service can be used by other processes
+However this only matches our experience with recognising taps. More sophisticated algorithms might be able to detect taps with greater precision. Therefore the interaction of the [`TapDetector`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapDetector.java) with the outside world is encapsulated in an [`ITapDetector`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/ITapDetector.java) interface, allowing developers to easily extend tap detection by implementing their own detector.
+
+The Detector will report detected taps to the [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) which construct a [`TapPattern`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPattern.java) from the tap timestamps and notifies its bound clients if they are subscribed to a matching pattern. As the name suggests the [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) is an Android Service which allows multiple clients to subscribe to the Tap Events through the use of the simple [`TapPatternDetectorClient`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorClient.java) class.
+
+A Tap Pattern will be considered a match to a subscription if it fullfils the following criteria
+
+1. It must have the same amount of taps as the reference
+2. The overall duration of the pattern must be similar to the reference. Slight
+   variations of up to 30% are considered okay as it is very hard for people to
+   strictly stick to a fixed speed
+3. The position of the taps within a pattern must closely math the position of
+   the taps in the reference pattern. However to work with human tolerance
+   deviations of up to 20% in the intervals between taps are considered okay
+
+In order to Record patterns the [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) also allows to query all taps that happened within a certain period in the past using the [`requestRecentTaps`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorClient.java#L78) method of the [`TapPatternDetectorClient`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorClient.java).
+
+In general the regular conversation between the [`TapPatternDetectorService`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorService.java) and a bound [`TapPatternDetectorClient`](https://github.com/psycholold/TapToUnlock/blob/develop/app/src/main/java/com/abominableshrine/taptounlock/TapPatternDetectorClient.java) looks like
+
+```
+Service                                         Client
+   |                                               |
+   |  requestRecentTaps(somePeriodInTheRecentPast) |
+   | <-------------------------------------------- |
+   |                                               |
+   |                             recentTapPattern  |
+   | --------------------------------------------> |
+   |                                               |
+   |  subscribeToPattern(somePattern)              |
+   | <-------------------------------------------- |
+   |                                               |
+   |                          notify: somePattern  |
+   | --------------------------------------------> |
+   |                                               |
+   |                          notify: somePattern  |
+   | --------------------------------------------> |
+   |                                               |
+   |  unsubscribeFromPattern(somePattern)          |
+   | <-------------------------------------------- |
+   |
+```
 
 ### Unlocking
 The system App that holds the lockscreen is the Keyguard App. Until dismissed, it lays on top of all other apps. It can hold widgets like a clock widget or a camera widget. To access other apps, the user has to unlock the Keyguard. This is done either by entering a pattern, password or a PIN, or by using face unlock. The user can choose in the device settings which method is used to dismiss the Keyguard.
@@ -182,7 +221,7 @@ work reliably wich we recorded and then added to the list of
 [pre-recorded Sensor events](https://github.com/psycholold/TapToUnlock/tree/develop/app/src/debug/res/raw).
 
 ## Conclusion and possible future work
-We have shown that working Tap to Unlock proof of concept and the technological feasibility for implementing such a method on commodity devices. For various reasons though it is not possible to be distributed in form of an App. We recommend incorporating Tap to Unlock into the Android operating System as a Custom ROM.
+We have shown a working Tap to Unlock proof-of-concept App and the technological feasibility for implementing such a method on commodity devices. For various reasons though it is not possible to be distributed in form of an App. We recommend incorporating Tap to Unlock into the Android operating System as a Custom ROM.
 
 Because we did not find a way to unlock a device without modifying the ROM, we designed the tap pattern detector service in a way that it easily can be used by other applications.
 
