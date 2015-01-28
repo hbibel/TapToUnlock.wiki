@@ -108,9 +108,7 @@ We determined the following deliverables until the due date:
  * The app can record a tapping pattern
  * The app listens to tappings in the background and can detect matches to the recorded pattern
  * When a matching tapping pattern was found, the device screen turns on and the device can be unlocked without entering a gesture or password
- * When no match was detected and the screen is switched on, the default unlock method (e.g. gesture) is required
-
-All relevant resources should be added to the GitHub Wiki
+ * When no match was detected and the screen is switched on, the default unlock method (e.g. gesture) is required 
 
 ### Problems we encountered
 ##### Lack of time or experience
@@ -158,7 +156,10 @@ The final product is much closer to the original idea proposed by Roman than the
 ## Tests 
 Test plan + results 
 
-## Conclusion 
+## Conclusion and possible future work
+We have shown that Tap to Unlock is a working concept. For various reasons though it is not feasible to be distributed in form of an app. We recommend incorporating Tap to Unlock into a Custom ROM. 
+
+Because we did not find a way to unlock a device without modifying the ROM, we designed the tap pattern detector service in a way that it easily can be used by other applications. 
 
 ## Tutorial for end-users 
 1. Start the app. You will notice a text appearing on the bottom of the screen that tells you whether your device is rooted or not. If your device is not rooted, Tap to Unlock will not work. 
