@@ -2,7 +2,7 @@
 
 # Tap to Unlock
 ## Abstract
-The rough goal of this project is to provide an alternative method to unlock an Android device by user identification based on the device's sensor data. The final product is an App that is able to detect patterns of taps on the device by time intervals between taps as well as the respective tap positions (front, back, top, button, left, right). When the unlock pattern has been tapped, the device screen turns on and the user does not have to draw a pattern or enter a password to unlock the device. The service that is detecting the tap patterns is designed in such a way that other apps can use it, too.
+The goal of this project is to provide an alternative method to unlock an Android device by user identification based on the device's sensor data. The final product is an App that is able to detect patterns of taps on the device by time intervals between taps as well as the respective tap positions (front, back, top, button, left, right). When the unlock pattern has been tapped, the device screen turns on and the user does not have to draw a pattern or enter a password to unlock the device. The service that is detecting the tap patterns is designed in such a way that other apps can use it, too.
 
 ## The Team
 |                | Valentin Sawadski          | Hannes Bibel                         |
@@ -11,9 +11,9 @@ The rough goal of this project is to provide an alternative method to unlock an 
 | Field of study | Computer science (Master)  | Computer science (Bachelor)          |
 | Academic focus | Networking and IT security | Robotics and artificial intelligence |
 | E-Mail         | valentin.sawadski@tum.de   | hannes.bibel@gmail.com               |
-// TODO: I think we should include Roman here
-// TODO: Should we add project roles?
-// TODO: Think about more information to add, maybe interests beside computer science or whatever
+// TODO: I think we should include Roman here <!-- TODO -->
+// TODO: Should we add project roles? <!-- TODO -->
+// TODO: Think about more information to add, maybe interests beside computer science or whatever <!-- TODO -->
 
 ## Project Plan
 How we initially planned the project, what tools we used ...
@@ -21,46 +21,51 @@ How we initially planned the project, what tools we used ...
 ### Phase 0: Preparation and basic research
 Planned timeframe: -
 
-Actual timeframe: 2014/10/­27 - 2014/11/16
+Actual timeframe: 2014-10-­27 - 2014-11-16
 
-Our first step was supposed to be developing proof of concept apps which would help us to develop our ideas, get familiar with the technology and show to people interested in the project that it could be done. We soon discovered that in order to be able to develop proof of concept apps, some basic research had to be done. In this preparation phase, we gathered useful information about
+Our first step was supposed to be developing proof of concept Apps which would help us to develop our ideas, get familiar with the technology and show to people interested in the project that it could be done. We soon discovered that in order to be able to develop proof of concept Apps, some basic research had to be done. In this preparation phase, we gathered useful information about
+
 * Sensor analysis
 * Identification of human beings based on keystrokes etc.
 * Android programming (The most experienced Android developer in the team was Hannes with ~1 month of experience before starting the practical course).
 
 ### Phase 1: Proof of Concept Apps
-Planned timeframe: 2014/10/­27 -­ 2014/­11/­30
+Planned timeframe: 2014-10-­27 -­ 2014-­11-­30
 
-Actual timeframe: 2014/11/16 - 2014/12/27
+Actual timeframe: 2014-11-16 - 2014-12-27
 
 For this phase, the project has been split into two elementary challenges which needed to be solved for the project to be a success. Independently from each other the following work items were done in parallel:
-* A stand­alone keystroke analysis program has been written to solve the problem of authenticating a user based on tap patterns. The program has been written in Python because the Python framework provides easy-to-use libraries for analysis and visualization.
+
+* A stand­alone tap analysis program has been written to solve the problem of recognizing pre-recorded tap patterns. The program has been written in Python because the availability of easy to use libraries for analysis and visualization like [matplotlib](http://matplotlib.org/).
 * An App has been developed that is able to unlock an Android device. With this work we could familiarize the project team with the Android lock­screen security framework and explore unlocking methods on Android.
 
 ### Phase 2: Deliverable Implementation
-Planned timeframe: 2014/­12/­01 -­ 2015/­01/­11
+Planned timeframe: 2014-12-­01 -­ 2015-­01-11
 
-Actual timeframe: 2014/12/27 - 2015/01/28
+Actual timeframe: 2014-12-27 - 2015-01-28
 
 Based on the results of the first phase the independent programs were merged. The python code was ported to Android and linked to the unlock App. The outcome of Phase 2 was a final release candidate.
 
 ### Phase 3: Project Documentation
-Planned timeframe: 2015­/01/­12 -­ 2015/­01/­28
+Planned timeframe: 2015­-01-­12 -­ 2015-­01-­28
 
-Actual timeframe 2015/01/20 - 2015/­01/­28
+Actual timeframe 2015-01-20 - 2015-­01-28
 In this phase the necessary documentation work for submitting our project to the TUM Praktikum has been be done. Except for critical hot­fixes no changes were made to the release candidate.
 
 ### Tools
 * Version control: We used git as our version control system. All code has been uploaded to [GitHub](https://github.com/psycholold/TapToUnlock). This is also where most of the formal project-relevant communication took place.
-* Development environment: Android Studio, the new default Android IDE by Google has been used over the entire course of the project.
+* Development environment: [Android Studio](https://developer.android.com/tools/studio/index.html), the new default Android IDE by Google has been used over the entire course of the project.
+* Data visualization: For visualization of different sensor recordings Pythons [matplotlib](http://matplotlib.org/) was used.
+
 
 ## Project Flow
 Meetings, problems we encountered, ...
 
 ### Meetings:
-#### 2014/11/06
+#### 2014-11-06
 ##### Research question
 We agreed that the goal of the project will be to answer the following two research questions:
+
 * Can Android devices detect tapping rhythms which have to match pre-recorded rhythm in speed, force and position of the tapps on the device?
 * Are the sensors sensitive enough to detect fine differences in the tapping e.g. if a different person is doing the tapping and not the one that recorded it in the first place?
 
@@ -68,12 +73,15 @@ Question 1 must be answered, question two should be answered if there is enough 
 
 ##### Comments on the Project Idea Report
 After personal discussion most of the remarks have been discarded. The ones that remain and should be addressed are
-* The acceptance and error rate should be unambigously clarified.
-* Besides the submission to the Google Play Store a alternative submission to the F-Droid repository should be considered.
 
-#### 2014 12 11
+* The acceptance and error rate should be unambigously clarified.
+* Besides the submission to the Google Play Store a alternative submission to the [F-Droid](https://f-droid.org/) repository should be considered.
+
+#### 2014-12-11
 ##### Suitability of Sensors and Devices
-After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed (Mr. Kruszelnicki suggested, that gravity will be factored out faster by the OS/driver, than Dalvik App) that only the hardware sensors for acceleration and rotation speed are relevant. When using the gyroscope, differentiation over the values might be necessary to get the rotational acceleration.
+After estimating the requirements and evaluating the resolution and frequency of the relevant sensors of several devices (Nexus 4, Nexus 7, Moto G, Samsung Note 2) we came to the conclusion that the sensors are accurate and fast enough for TapToUnlock. Furthermore, all participants agreed (Mr. Kruszelnicki suggested, that gravity will be factored out faster by the OS/driver, than Dalvik App) that only the hardware sensors for acceleration and rotation speed are relevant.
+<!-- TODO: Add Screenshots or something
+           Otherwise the point of the meeting is not clear to me -->
 
 ##### Evaluation of the SensorReader App
 The SensorReader App is a tool to read out sensor data and prepare it for evaluation on a PC. The data transport happens either via TCP or by copying the data file from the device to PC via USB. For a more detailed description of the SensorReader App see below.
@@ -81,18 +89,18 @@ The SensorReader App is a tool to read out sensor data and prepare it for evalua
 ##### Evaluation of the gathered data
 To evaluate the data on a PC, several python tools were suggested. Nothing was chosen as a final solution in this meeting.
 
-#### 2015 01 12
+#### 2015-01-12
 ##### Progress on pattern detection
 As intended in the last meeting, Valentin implemented a pattern matching algorithm that is able to detect whether a tapping pattern matches a prerecorded pattern or not. In the meeting, he demonstrated this by recording a pattern on his phone, sending it to his laptop and running the analyzer tools over the recorded data. The taps he recorded were very clearly visible on the SensorPlot tool.
 
-Valentin also introduced the other participants to a paper called "Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors." (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
+Valentin also introduced the other participants to a paper called "[Taplogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors.](https://github.com/psycholold/TapToUnlock/wiki/res/taplogger.pdf)" (Xu, Zhi, Kun Bai, and Sencun Zhu; Proceedings of the fifth ACM conference on Security and Privacy in Wireless and Mobile Networks. ACM, 2012) in which a statistical model how to get the position of a tap based ond acceleration and gyroscope readings was introduced. This approach seems to be suitable for TapToUnlock as well.
 
 The participants of the meeting concluded that our minimal goal of detecting tapping patterns has been achieved. The detection and matching has to be improved and fine-tuned. Also, it has not been proven yet that user identification can be achieved. Thus, the question was raised whether to use the tapping pattern itself as a secret to unlock the device (similar to the gesture or a password) or if the device is able to identify the user (similar to face unlock).
 
 ##### Unlocking the phone
 The second challenge was to unlock the phone from within an App. Hannes showed that the Android API only provides a function to show one single activity without unlocking the device. Unlocking the device from within an App is not intended.
 
-A workaround to make the unlock from within an App possible is to move or rename the /data/system/gesture.key resp. password.key. When the Keyguard does not find these files, it accepts any gesture or password to unlock the device. Our App uses bash commands to rename these files, and gives them back their original name later (when the screen is turned off again). This is neither nice nor really a way to unlock the device, it just a workaround for our cause. Also, the device has to be rooted for the App to work.
+A workaround to make the unlock from within an App possible is to move or rename the `/data/system/gesture.key` resp. `password.key`. When the Keyguard does not find these files, it accepts any gesture or password to unlock the device. Our App uses bash commands to rename these files, and gives them back their original name later (when the screen is turned off again). This is neither nice nor really a way to unlock the device, it just a workaround for our cause. Also, the device has to be rooted for the App to work.
 
 A better way to achieve our goal is to add the unlock method to a custom ROM, but since we have no experience in that we decided not to do that, since it might be impossible to do until the project deadline.
 
@@ -101,8 +109,9 @@ Hannes also tried to access and manipulate the running Keyguard on the Android d
 ##### Deliverables
 
 We determined the following deliverables until the due date:
+
 * Project report
-* Analyze cryptographic properties of the "tapping-key-space" to get the order of magnitude of the space so that it can be compared to other unlock mechanisms
+* Analysis of cryptographic properties of the "tapping-key-space" to get the order of magnitude of the space so that it can be compared to other unlock mechanisms
 * Presentation
 * An APK with the following properties:
  * The App can record a tapping pattern
@@ -115,15 +124,15 @@ We determined the following deliverables until the due date:
 Since none of the persons involved in the development of the App had any previous experience in Android development feasibility and the effort that was to be expected were completely unclear in the beginning of the project phase. A lot of effort was spent on finding out what actually is possible on an Android device.
 
 ##### Expectations vs. feasibility
-Before phase 0 we proposed to identify a user by keystroke analysis or something similar. Some papers (references to which can be found in the idea report) implied that this indeed is possible. After phase 0 we decided to implement an authentification method instead of an identification method. Identification might be possible, but we saw no possibility for our team to develop such a complicated product within the given time constraints.
+Before phase 0 we proposed to identify a user by keystroke analysis or something similar. Some papers (references to which can be found in the idea report) indicated that this indeed is feasible. After phase 0 we decided to implement an authentification method instead of an identification method. Identification might be possible, but we saw no possibility for our team to develop such a complicated product within the given time constraints.
 
 We also intended to find a way for our App to unlock an Android device. After doing some research on that matter we found that the Android API does not provide a way to unlock a device as this is not intended. The only way to bypass the Keyguard (the "unlock screen") is to breach through the security system of Android. As the reader can imagine, this is not trivial. What we found though was a dirty workaround (see section "Detailed Project Description").
 
 ## Project Description
-Detailed description of the project (e.g. by using diagrams)
+Detailed description of the project (e.g. by using diagrams) <!-- TODO: -->
 
 ### Pattern detection
-Detailed description of the functionality...
+Detailed description of the functionality... <!-- TODO: -->
 
 Don't forget to mention that the service can be used by other processes
 
@@ -132,9 +141,9 @@ The system App that holds the lockscreen is the Keyguard App. Until dismissed, i
 
 Until API level 13, it was possible to dismiss the Keyguard programatically by using the `KeyguardManager.KeyguardLock.disableKeyguard()` function. With newer versions of Android this is not possible any more. It now only is possible to show a single Activity without bypassing the Keyguard. This is done by adding the `FLAG_DISMISS_KEYGUARD` flag to the window. This of course is not what we want. We want to dismiss the Keyguard.
 
-As there is no programatical way to dismiss the Keyguard, we used a workaround, which is not pretty, but works for demonstration purposes. If pattern unlock is set as the default unlock method and the Keyguard does not find the file `/data/system/gesture.key` on the file system, it accepts any pattern the user draws. Furthermore, if the device is locked again and the screen is turned on later, if the file still is missing, the Keyguard does not even appear anymore. We don't know if this is a bug or a feature. If the file reappears in the specified location, the Keyguard works as usual. So, to "unlock" the device receiving the pattern, we simply rename the `gesture.key` file. Of course, the device should be locked again the next time we turn off the screen, so when receiving the system-wide `SCREEN_OFF` broadcast event, we give the `gesture.key` file back its original name. This procedure requires root privileges, so when starting the `MainActivity`, the App checks whether the device is rooted or not and informs the user by showing a `Toast`.
+As there is no programatical way to dismiss the Keyguard, we used a workaround, sufficient for demonstration purposes. If pattern unlock is set as the default unlock method and the Keyguard does not find the file `/data/system/gesture.key` on the file system, it accepts any pattern the user draws. Furthermore, if the device is locked again and the screen is turned on later, if the file still is missing, the Keyguard does not even appear anymore. <!-- We don't know if this is a bug or a feature. --> If the file reappears in the specified location, the Keyguard works as usual. So, to "unlock" the device receiving the pattern, we simply rename the `gesture.key` file. Of course, the device should be locked again the next time we turn off the screen, so when receiving the system-wide `SCREEN_OFF` broadcast event, we give the `gesture.key` file back its original name. This procedure requires root privileges. <!--, so when starting the `MainActivity`, the App checks whether the device is rooted or not and informs the user by showing a `Toast`. -->
 
-We are not really happy with that solution, since it is a dirty workaround. It is error-prone, since it does not fit into the Android programming model. Other processes can interfer with it, so it also is insecure. The desired way to implement our functionality is to create a Custom ROM or include the unlock method into a Custom ROM. This would exceed the workload for this practical course though.
+We are not really happy with that solution, since it is a dirty workaround. It is error-prone, since it does not fit into the Android programming model. Other processes can interfere with it, so it also is insecure. The desired way to implement our functionality is to create a Custom ROM or include the unlock method into a Custom ROM. This would exceed the workload for this practical course though.
 
 ## Requirements vs. implemented functionality
 Table where we compare functions in our idea report to the ones implemented
@@ -157,7 +166,7 @@ The final product is much closer to the original idea proposed by Roman than the
 Test plan + results
 
 ## Conclusion and possible future work
-We have shown that Tap to Unlock is a working concept. For various reasons though it is not feasible to be distributed in form of an App. We recommend incorporating Tap to Unlock into a Custom ROM.
+We have shown that working Tap to Unlock proof of concept and the technological feasibility for implementing such a method on commodity devices. For various reasons though it is not possible to be distributed in form of an App. We recommend incorporating Tap to Unlock into the Android operating System as a Custom ROM.
 
 Because we did not find a way to unlock a device without modifying the ROM, we designed the tap pattern detector service in a way that it easily can be used by other applications.
 
