@@ -232,7 +232,7 @@ The lower bound can be described by the following python model:
 from math import *
 
 def binom(n, i):
-return factorial(n) / (factorial(i) * factorial(n - i))
+    return factorial(n) / (factorial(i) * factorial(n - i))
 
 combinations += binom(t/dTap, n - 2) * z ** n
 
@@ -264,11 +264,11 @@ total duration of the tap pattern. If the attacker only knows the total duration
 from math import *
 
 def binom(n, i):
-return factorial(n) / (factorial(i) * factorial(n - i))
+    return factorial(n) / (factorial(i) * factorial(n - i))
 
 combinations = 0
 for i in range(1, n - 1):
-combinations += binom(t/dTap, i) * z ** n
+    combinations += binom(t/dTap, i) * z ** n
 
 print combinations
 ```
